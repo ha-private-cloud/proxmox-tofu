@@ -41,12 +41,13 @@ echo "==> Reinstalling cluster-cli"
 export PATH="/usr/local/bin:${HOME}/.local/bin:${PATH}"
 uv tool install --editable "${PROJECT_DIR}/cluster-cli" --reinstall --quiet
 
-echo "==> Installing scripts/*.sh from every repo into /usr/local/bin"
+echo "==> Installing scripts/*.sh from every repo into ~/.local/bin"
+mkdir -p "${HOME}/.local/bin"
 for repo in "${ALL_REPOS[@]}"; do
   scripts_dir="${PROJECT_DIR}/${repo}/scripts"
   [ -d "$scripts_dir" ] || continue
   for script in "$scripts_dir"/*.sh; do
     [ -f "$script" ] || continue
-    sudo install -m 755 "$script" "/usr/local/bin/$(basename "$script")"
+    install -m 755 "$script" "${HOME}/.local/bin/$(basename "$script")"
   done
 done
